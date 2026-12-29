@@ -1,0 +1,27 @@
+services:
+  db:
+    image: mariadb:11.8
+    container_name: planner-db
+    ports:
+      - "3306:3306"
+    environment:
+      TZ: Asia/Seoul
+      MARIADB_DATABASE: planner
+      MARIADB_USER: planner
+      MARIADB_PASSWORD: ${DB_PASSWORD:-planner1234}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root1234}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  db-data:
