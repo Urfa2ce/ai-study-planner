@@ -1,0 +1,570 @@
+.dday-card {
+  width: 100%;
+  max-width: 680px;
+  text-align: left;
+  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow:
+    0 20px 45px -24px rgba(15, 23, 42, 0.22),
+    0 4px 12px -4px rgba(15, 23, 42, 0.06);
+  box-sizing: border-box;
+}
+
+.dday-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dday-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dday-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.dday-heading {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--text-h);
+}
+
+.dday-toggle-btn {
+  appearance: none;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-bg);
+  color: var(--accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.dday-toggle-btn:hover {
+  transform: translateY(-1px);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.dday-toggle-btn.is-open {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.dday-toggle-btn.is-open:hover {
+  background: var(--social-bg);
+  color: var(--text-h);
+}
+
+.dday-form {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+  padding: 16px;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  background: var(--social-bg);
+  border: 1px solid var(--border);
+}
+
+.dday-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dday-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.dday-field input {
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-h);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.dday-field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.dday-submit-btn {
+  appearance: none;
+  border: none;
+  background: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+  height: 40px;
+}
+
+.dday-submit-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.dday-hero {
+  position: relative;
+  border-radius: 20px;
+  padding: 24px 26px;
+  color: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 16px 32px -18px rgba(79, 70, 229, 0.55);
+}
+
+.dday-hero::before {
+  content: '';
+  position: absolute;
+  inset: -40% -15% auto auto;
+  width: 240px;
+  height: 240px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+}
+
+.dday-hero.tone-today {
+  background: linear-gradient(135deg, #f43f5e 0%, #fb7185 52%, #fb923c 100%);
+  box-shadow: 0 16px 32px -18px rgba(244, 63, 94, 0.65);
+}
+
+.dday-hero.tone-urgent {
+  background: linear-gradient(135deg, #ea580c 0%, #f97316 55%, #f59e0b 100%);
+  box-shadow: 0 16px 32px -18px rgba(234, 88, 12, 0.6);
+}
+
+.dday-hero.tone-soon {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 58%, #a855f7 100%);
+  box-shadow: 0 16px 32px -18px rgba(99, 102, 241, 0.65);
+}
+
+.dday-hero.tone-calm {
+  background: linear-gradient(135deg, #0d9488 0%, #0284c7 60%, #4f46e5 100%);
+  box-shadow: 0 16px 32px -18px rgba(13, 148, 136, 0.55);
+}
+
+.dday-hero.tone-past {
+  background: linear-gradient(135deg, #475569 0%, #64748b 100%);
+  box-shadow: 0 16px 32px -18px rgba(71, 85, 105, 0.55);
+}
+
+.dday-hero-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.dday-hero-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(6px);
+  letter-spacing: 0.01em;
+}
+
+.dday-hero-body {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.dday-hero-info {
+  min-width: 0;
+}
+
+.dday-hero-name {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 0 0 6px;
+  word-break: keep-all;
+}
+
+.dday-hero-date {
+  font-size: 14px;
+  opacity: 0.92;
+  margin: 0 0 10px;
+}
+
+.dday-hero-note {
+  font-size: 13px;
+  opacity: 0.88;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.dday-hero-count {
+  font-family: var(--mono);
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  text-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+}
+
+.dday-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dday-list-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dday-list-item:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-border);
+  box-shadow: 0 8px 20px -14px rgba(15, 23, 42, 0.25);
+}
+
+.dday-list-item.is-editing {
+  background: var(--social-bg);
+  border-color: var(--accent-border);
+  transform: none;
+  box-shadow: none;
+}
+
+.dday-inline-form {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.dday-inline-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.dday-save-btn,
+.dday-reset-btn,
+.dday-cancel-btn {
+  appearance: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    filter 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.dday-save-btn {
+  border: none;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.dday-save-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.dday-reset-btn {
+  border: 1px solid var(--accent-border);
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.dday-reset-btn:hover:not(:disabled) {
+  background: var(--accent);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.dday-reset-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dday-cancel-btn {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.dday-cancel-btn:hover {
+  color: var(--text-h);
+  border-color: var(--text);
+}
+
+.dday-hero-form .dday-field label {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.dday-hero-form .dday-field input {
+  background: rgba(255, 255, 255, 0.95);
+  color: #0f172a;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.dday-hero-form .dday-field input:focus {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+.dday-hero-form .dday-save-btn {
+  background: #ffffff;
+  color: #1e1b4b;
+}
+
+.dday-hero-form .dday-reset-btn,
+.dday-hero-form .dday-cancel-btn {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+
+.dday-hero-form .dday-reset-btn:hover:not(:disabled),
+.dday-hero-form .dday-cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.dday-badge {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  min-width: 68px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.dday-badge.tone-today {
+  background: rgba(244, 63, 94, 0.14);
+  color: #e11d48;
+}
+
+.dday-badge.tone-urgent {
+  background: rgba(249, 115, 22, 0.14);
+  color: #c2410c;
+}
+
+.dday-badge.tone-soon {
+  background: rgba(139, 92, 246, 0.14);
+  color: #6d28d9;
+}
+
+.dday-badge.tone-calm {
+  background: rgba(13, 148, 136, 0.14);
+  color: #0f766e;
+}
+
+.dday-badge.tone-past {
+  background: var(--social-bg);
+  color: var(--text);
+}
+
+.dday-item-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dday-item-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-h);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dday-item-date {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.dday-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.dday-icon-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.dday-icon-btn:hover {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.dday-delete-btn:hover {
+  background: rgba(244, 63, 94, 0.12);
+  color: #e11d48;
+}
+
+.dday-hero-action {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.dday-hero-action:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.dday-empty {
+  padding: 36px 20px;
+  border-radius: 18px;
+  border: 1px dashed var(--border);
+  text-align: center;
+  background: var(--social-bg);
+}
+
+.dday-empty-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0 0 6px;
+}
+
+.dday-empty-desc {
+  font-size: 14px;
+  color: var(--text);
+  margin: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dday-card {
+    background: #1d1e27;
+    box-shadow:
+      0 24px 48px -24px rgba(0, 0, 0, 0.65),
+      0 4px 14px -4px rgba(0, 0, 0, 0.35);
+  }
+
+  .dday-badge.tone-today {
+    background: rgba(251, 113, 133, 0.2);
+    color: #fda4af;
+  }
+
+  .dday-badge.tone-urgent {
+    background: rgba(251, 146, 60, 0.2);
+    color: #fdba74;
+  }
+
+  .dday-badge.tone-soon {
+    background: rgba(167, 139, 250, 0.2);
+    color: #c4b5fd;
+  }
+
+  .dday-badge.tone-calm {
+    background: rgba(45, 212, 191, 0.18);
+    color: #5eead4;
+  }
+}
+
+@media (max-width: 640px) {
+  .dday-card {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .dday-form,
+  .dday-inline-form {
+    grid-template-columns: 1fr;
+  }
+
+  .dday-submit-btn {
+    width: 100%;
+  }
+
+  .dday-inline-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .dday-hero {
+    padding: 20px;
+  }
+
+  .dday-hero-body {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .dday-hero-count {
+    font-size: 40px;
+  }
+}

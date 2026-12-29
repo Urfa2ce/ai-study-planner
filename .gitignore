@@ -1,8 +1,42 @@
-# Environment variables
+# Environment variables & secrets
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
 
-# OS / Editor
+# Backend (Gradle / Spring Boot)
+backend/build/
+backend/.gradle/
+backend/out/
+
+# Frontend (Node / Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/*.local
+
+# IDE / Editor settings
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.project
+.classpath
+.settings/
+*.swp
+*.swo
+
+# Local AI tool settings
+.claude/settings.local.json
+
+# Logs
+*.log
+
+# OS
 .DS_Store
 Thumbs.db
